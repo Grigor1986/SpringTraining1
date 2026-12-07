@@ -36,4 +36,10 @@ public class EmployeeServiceImpl implements EmployeeService {
         Employee employee = modelMapper.map(saveEmployeeDto, Employee.class);
         employeeRepository.save(employee);
     }
+
+    @Override
+    public void delete(Integer id) {
+        employeeRepository.delete(id);
+
+    }
 }

@@ -8,4 +8,6 @@ public interface EmployeeRepository {
     List<Employee> findAll();
 
     void save(Employee employee);
+
+    void delete(Integer id);
 }

@@ -24,7 +24,9 @@
     Salary: <form:input path="salary"/>
     <form:errors path="salary"/>
     <br>
-    Department: <form:input path="department"/>
+    Department: <form:select path="department">
+    <form:options items="${saveEmployeeDto.departments}"/>
+    </form:select>
     <form:errors path="department"/>
     <br>
     <br>

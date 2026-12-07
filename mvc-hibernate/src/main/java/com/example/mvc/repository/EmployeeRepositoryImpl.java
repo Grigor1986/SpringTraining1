@@ -33,4 +33,12 @@ public class EmployeeRepositoryImpl implements EmployeeRepository{
         session.saveOrUpdate(employee);
 
     }
+
+    @Override
+    @Transactional
+    public void delete(Integer id) {
+        Session session = sessionFactory.getCurrentSession();
+        Employee employee = session.get(Employee.class, id);
+        session.delete(employee);
+    }
 }

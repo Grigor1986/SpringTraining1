@@ -11,6 +11,7 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import javax.validation.Valid;
 import java.util.List;
@@ -38,6 +39,11 @@ public class EmployeeController {
     public String saveEmployee(@Valid @ModelAttribute SaveEmployeeDto saveEmployeeDto, BindingResult bindingResult) {
         employeeService.save(saveEmployeeDto);
         return "/redirect:";
+    }
 
+    @GetMapping("/delete")
+    public String deleteEmployee(@RequestParam Integer id) {
+        employeeService.delete(id);
+        return "redirect:/";
     }
 }

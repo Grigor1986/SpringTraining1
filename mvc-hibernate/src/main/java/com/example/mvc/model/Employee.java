@@ -19,7 +19,8 @@ public class Employee {
     private String name;
     private Integer salary;
     private String surname;
-    private String department;
+    @Enumerated(EnumType.STRING)
+    private DepartmentType departmentType;
 
 
 

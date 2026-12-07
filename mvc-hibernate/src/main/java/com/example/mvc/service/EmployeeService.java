@@ -9,4 +9,6 @@ public interface EmployeeService {
     List<EmployeeDto> finAll();
 
     void save(SaveEmployeeDto saveEmployeeDto);
+
+    void delete(Integer id);
 }

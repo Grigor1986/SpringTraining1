@@ -22,10 +22,16 @@
         <th>Отдел</th>
     </tr>
     <c:forEach var="empl" items="${employees}">
+    <c:url var="delete" value="/delete">
+    <c:param name="id" value="${empl.id}"/>
+    </c:url>
         <tr>
             <td>${empl.empName}</td>
             <td>${empl.surname}</td>
             <td>${empl.department}</td>
+            <td>
+            <input type="button" value="Удалить" onclick="window.location.href='${delete}'">
+            </td>
         </tr>
     </c:forEach>
 </table>

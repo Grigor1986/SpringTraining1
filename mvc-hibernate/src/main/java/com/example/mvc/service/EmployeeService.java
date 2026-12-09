@@ -11,4 +11,6 @@ public interface EmployeeService {
     void save(SaveEmployeeDto saveEmployeeDto);
 
     void delete(Integer id);
+
+    SaveEmployeeDto getById(Integer id);
 }

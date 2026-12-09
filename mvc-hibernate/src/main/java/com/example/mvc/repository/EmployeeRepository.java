@@ -10,4 +10,6 @@ public interface EmployeeRepository {
     void save(Employee employee);
 
     void delete(Integer id);
+
+    Employee findById(Integer id);
 }

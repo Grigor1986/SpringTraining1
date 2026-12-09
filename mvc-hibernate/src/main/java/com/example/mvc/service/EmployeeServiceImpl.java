@@ -42,4 +42,10 @@ public class EmployeeServiceImpl implements EmployeeService {
         employeeRepository.delete(id);
 
     }
+
+    @Override
+    public SaveEmployeeDto getById(Integer id) {
+        Employee employee = employeeRepository.findById(id);
+    return modelMapper.map(employee, SaveEmployeeDto.class);
+    }
 }

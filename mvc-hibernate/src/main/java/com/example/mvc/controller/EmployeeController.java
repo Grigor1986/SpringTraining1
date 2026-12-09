@@ -37,13 +37,22 @@ public class EmployeeController {
 
     @PostMapping("/save")
     public String saveEmployee(@Valid @ModelAttribute SaveEmployeeDto saveEmployeeDto, BindingResult bindingResult) {
+        if (bindingResult.hasErrors()) {
+            return "add-employee";
+        }
         employeeService.save(saveEmployeeDto);
-        return "/redirect:";
+        return "/redirect:/";
     }
 
     @GetMapping("/delete")
     public String deleteEmployee(@RequestParam Integer id) {
         employeeService.delete(id);
         return "redirect:/";
+    }
+
+    @GetMapping("/update")
+    public String updateEmployee(@RequestParam Integer id, Model model) {
+        SaveEmployeeDto saveEmployee = employeeService.getById(id);
+        return "add-employee";
     }
 }

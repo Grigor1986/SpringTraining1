@@ -17,6 +17,7 @@
 <br>
 <table>
     <tr>
+        <th></th>
         <th>Имя</th>
         <th>Фамилия</th>
         <th>Отдел</th>
@@ -25,7 +26,13 @@
     <c:url var="delete" value="/delete">
     <c:param name="id" value="${empl.id}"/>
     </c:url>
+        <c:url var="update" value="/update">
+        <c:param name="id" value="${empl.id}"/>
+        </c:url>
         <tr>
+        <td>
+        <input type="button" value="Изменить" onclick="window.location.href='${update}'">
+        </td>
             <td>${empl.empName}</td>
             <td>${empl.surname}</td>
             <td>${empl.department}</td>

@@ -41,4 +41,11 @@ public class EmployeeRepositoryImpl implements EmployeeRepository{
         Employee employee = session.get(Employee.class, id);
         session.delete(employee);
     }
+
+    @Override
+    @Transactional
+    public Employee findById(Integer id) {
+        Session session = sessionFactory.getCurrentSession();
+        return session.get(Employee.class, id);
+    }
 }

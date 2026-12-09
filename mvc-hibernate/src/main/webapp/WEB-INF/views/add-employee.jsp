@@ -15,6 +15,7 @@
     <br>
     <br>
 <form:form action="save" modelAttribute="saveEmployeeDto">
+    <form:hidden path="id"
     Name: <form:input path="name"/>
     <form:errors path="name/>"
     <br>
